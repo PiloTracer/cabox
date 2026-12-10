@@ -83,7 +83,7 @@ services:
     container_name: ${STORE_NAME:-cabox}_redis
     command: redis-server --appendonly yes
     ports:
-      - "${REDIS_PORT:-6379}:6379"
+      - "${REDIS_PORT:-10379}:10379"
     volumes:
       - cabox_redis:/data
     networks:

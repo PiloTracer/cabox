@@ -2,7 +2,7 @@
 # ════════════════════════════════════════════════════════════
 # spawn_store.sh — Launch a new isolated store stack
 # Usage: ./spawn_store.sh <store_name> <app_port> <nginx_port> <db_port> <redis_port>
-# Example (primary store):  ./spawn_store.sh cabox 3000 80 5432 6379
+# Example (primary store):  ./spawn_store.sh cabox 3000 80 5432 10379
 # Example (second store):   ./spawn_store.sh boutique 3100 8080 5433 6380
 # ════════════════════════════════════════════════════════════
 set -e
@@ -12,7 +12,7 @@ APP_PORT=${2:-3000}
 NGINX_PORT=${3:-80}
 DB_PORT=${4:-5432}
 PGBOUNCER_PORT=$((DB_PORT + 900))
-REDIS_PORT=${5:-6379}
+REDIS_PORT=${5:-10379}
 
 TEMPLATE="templates/env.dev.template"
 ENV_FILE=".env.${STORE_NAME}"

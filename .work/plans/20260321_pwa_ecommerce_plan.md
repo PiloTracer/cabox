@@ -226,7 +226,7 @@ All Docker-related files carry an environment suffix. Development files are crea
 |---------|-------|------|---------|
 | `app` | Custom (`Dockerfile.dev`) | `3000` | Next.js dev server with hot-reload (volume-mounted `src/`) |
 | `db` | `postgres:16-alpine` | `5432` | PostgreSQL database |
-| `redis` | `redis:7-alpine` | `6379` | Rate limiting + job queue (§15.5) |
+| `redis` | `redis:7-alpine` | `10379` | Rate limiting + job queue (§15.5) |
 | `pgbouncer` | `edoburu/pgbouncer` | `6432` | Connection pooling for Prisma (§15.1) |
 
 #### Multi-Stage Dockerfile (`Dockerfile.dev`)
@@ -281,14 +281,14 @@ Multiple stores can run on the **same server** as isolated Docker stacks. Each s
 ```bash
 #!/bin/bash
 # Usage: ./spawn_store.sh <store_name> <app_port> <db_port> <redis_port>
-# Example: ./spawn_store.sh cabox 3000 5432 6379
+# Example: ./spawn_store.sh cabox 3000 5432 10379
 #          ./spawn_store.sh boutique 3100 5433 6380
 #          ./spawn_store.sh streetwear 3200 5434 6381
 
 STORE_NAME=$1
 APP_PORT=${2:-3000}
 DB_PORT=${3:-5432}
-REDIS_PORT=${4:-6379}
+REDIS_PORT=${4:-10379}
 
 # Generate store-specific env from template
 cp templates/env.dev.template .env.dev
@@ -307,7 +307,7 @@ echo "✅ Store '$STORE_NAME' running at http://localhost:$APP_PORT"
 
 | Store | `COMPOSE_PROJECT_NAME` | App Port | DB Port | Redis Port | Network |
 |-------|----------------------|----------|---------|------------|----------|
-| `cabox` | `cabox` | `3000` | `5432` | `6379` | `cabox_net` |
+| `cabox` | `cabox` | `3000` | `5432` | `10379` | `cabox_net` |
 | `boutique` | `boutique` | `3100` | `5433` | `6380` | `boutique_net` |
 | `streetwear` | `streetwear` | `3200` | `5434` | `6381` | `streetwear_net` |
 
@@ -780,9 +780,11 @@ model PriceChangeLog {
 
 ## 5. Project File Structure
 
+Session memory now lives under `.work/`, not `.ai/`. The rest of this tree is the 2026-03 layout and is not a current map.
+
 ```
 cabox/
-├── .ai/
+├── .work/
 │   ├── context/
 │   │   └── HANDOFF.md                           # Session resumption handoff
 │   └── plans/
@@ -790,7 +792,7 @@ cabox/
 ├── .cursor/
 │   └── rules/
 │       ├── rules.mdc                            # Agent contract
-│       └── rules_context.mdc                    # Product + stack + Docker + security
+│       └── rules_context.mdc                    # Pointer only; product reference is .work/docs/reference/project-context.md
 ├── .cursorrules                             # Points agents at .cursor/rules/
 ├── LICENSE
 ├── Dockerfile.dev                           # Dev: Node.js + hot-reload

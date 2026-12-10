@@ -2,7 +2,7 @@
 
 > **Plan date**: 2026-04-17
 > **Status**: DRAFT (design & migration plan, no code yet)
-> **Related**: `.ai/plans/20260321_pwa_ecommerce_plan.md`, `.cursor/rules/rules_context.mdc`,
+> **Related**: `.work/plans/20260321_pwa_ecommerce_plan.md`, `.work/docs/reference/project-context.md`,
 > `app/prisma/schema.prisma`
 
 ---
@@ -668,7 +668,7 @@ Visual regression: snapshot General and each seeded department home.
 | P5 | Department-scoped routes + Navbar switcher | Storefront sees departments for the first time. Launch copy: "Cabox, now with curated departments". |
 | P6 | Optional: reporting widget, per-dept promotions scope | Later. |
 
-Keep `.ai/context/HANDOFF.md` in sync at every phase.
+Keep `.work/context/HANDOFF.md` in sync at every phase.
 
 ---
 

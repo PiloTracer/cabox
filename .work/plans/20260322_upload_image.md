@@ -1,5 +1,5 @@
 # Feature Plan: AI-Powered Image Upload → Product Auto-Fill
-**File:** `.ai/plans/20260322_upload_image.md`
+**File:** `.work/plans/20260322_upload_image.md`
 **Author:** AI Dev Session  
 **Date:** 2026-03-22  
 **Status:** ✅ Implemented
@@ -162,7 +162,7 @@ The Gemini prompt is designed to:
 | 1. Full AI | "Analizar con IA" button | AI fills ALL fields + searches images via `googlethis` → Google CSE fallback |
 | 2. Standalone | "🔍 Buscar imágenes" button | Calls `POST /api/admin/ai/search-images` with product name. Appends images, does NOT modify other fields. |
 
-> **See also:** `.ai/plans/20260322_image_search_and_embed.md` for detailed standalone image search documentation.
+> **See also:** `.work/plans/20260322_image_search_and_embed.md` for detailed standalone image search documentation.
 
 ### Price UX
 - Price field is **always editable** — never readonly

@@ -5,24 +5,24 @@ alwaysApply: true
 
 # Cabox — Agent rules
 
-Concise contract for AI agents. Expanded detail lives in **`rules_context.mdc`**; session state lives in the handoff file below.
+Concise contract for AI agents. Product detail lives in **`.work/docs/reference/project-context.md`**. Session state lives in the handoff file below. `rules_context.mdc` is only a pointer.
 
 ---
 
 ## Session handoff (canonical path)
 
-- **File**: **`.ai/context/HANDOFF.md`** (repo root → `.ai` → `context` → `HANDOFF.md`).  
-- **Meaning**: Whenever the user or docs say **handoff**, **session handoff**, or **HANDOFF**, they mean **this file** — not `HANDOFF.md` at repo root and not any other path. Open or update **`.ai/context/HANDOFF.md`**.
+- **File**: **`.work/context/HANDOFF.md`**.  
+- **Meaning**: Whenever the user or docs say **handoff**, **session handoff**, or **HANDOFF**, they mean **this file** — not a `HANDOFF.md` at repo root and not `.ai/context/HANDOFF.md`. Open or update **`.work/context/HANDOFF.md`**.
 
 ---
 
 ## Session bootstrap (read in this order)
 
-1. **`.ai/context/HANDOFF.md`** — current work, blockers, atomic next steps  
-2. **`rules_context.mdc`** — product identity, stack, Docker, API security invariants  
-3. **Plans** — only when the task needs them (e.g. `.ai/plans/20260417_departments.md`, `.ai/plans/20260321_pwa_ecommerce_plan.md`)
+1. **`.work/context/HANDOFF.md`** — current work, blockers, atomic next steps  
+2. **`.work/docs/reference/project-context.md`** — product identity, stack, Docker, API security invariants  
+3. **Plans** — only when the task needs them (`.work/plans/NEXT.md`, `.work/plans/20260417_departments.md`, `.work/plans/20260321_pwa_ecommerce_plan.md`)
 
-End of session: update **`.ai/context/HANDOFF.md`** (state, blockers, next steps). Keep **`rules_context.mdc`** aligned with reality when behavior or stack changes.
+End of session: update **`.work/context/HANDOFF.md`** and **`.work/plans/NEXT.md`**. When behavior or stack pins change, update **`.work/docs/reference/project-context.md`** and **`DOCS_TECH_STACK.md`**.
 
 ---
 
@@ -57,9 +57,9 @@ Code should stay **consistent, scalable, layered (UI → API → lib → DB), an
 - **Forms**: React Hook Form + Zod.  
 - **Client state**: Zustand (cart).  
 - **Mutations**: Route Handlers (`route.ts`), not Pages API.  
-- **DB**: Prisma; migrations via project process (**`schema_changes.sql` + `schema_population.sql`** with `DATABASE_URL_DIRECT` — see `rules_context.mdc`). Inventory and price audit rules in `rules_context.mdc` / schema.  
+- **DB**: Prisma; migrations via project process (**`schema_changes.sql` + `schema_population.sql`** with `DATABASE_URL_DIRECT` — see `.work/docs/reference/project-context.md`). Inventory and price audit rules are in that reference and in `schema.prisma`.  
 - **i18n**: `next-intl` for the storefront; default locale `es`.  
-- **AI**: admin-only, human-in-the-loop, cached, rate-limited (see `rules_context.mdc`).
+- **AI**: admin-only, human-in-the-loop, cached, rate-limited (see `.work/docs/reference/project-context.md`).
 
 ---
 
@@ -79,11 +79,11 @@ If the user asked for a **plan or design only**, deliver that and wait before im
 
 ## Security (summary)
 
-Full API checklist: **`rules_context.mdc` → Agent security invariants.**  
+Full API checklist: **`.work/docs/reference/project-context.md` → Agent security invariants.**  
 Also: rate limits on public mutations; NextAuth for admin; webhook signature verification; use **Context7 MCP** when you need version-specific library docs.
 
 ---
 
 ## Optional doc
 
-Before large checkout/payment hardening, a written security review can be added under `.ai/context/` if the project maintains one.
+Before large checkout/payment hardening, a written security review can be added under `.work/docs/reference/` if the project maintains one.

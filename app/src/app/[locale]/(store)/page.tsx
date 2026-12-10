@@ -32,9 +32,9 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero: balanced grid; LOGO_3D with overlay blend on gradient */}
       <section className="store-hero">
-        <div className="container">
+        <div className="container store-hero-container">
           <div className="store-hero-inner">
             <div className="store-hero-content animate-fade-in">
               <span className="badge badge-new" style={{ marginBottom: '1rem' }}>Nueva colección</span>
@@ -54,13 +54,14 @@ export default async function HomePage() {
                 )}
               </div>
             </div>
-            <div className="store-hero-image">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+            <div className="store-hero-visual">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static asset from /public */}
               <img
-                src="/cabox_hero_transp.png"
+                src="/LOGO_3D.jpeg"
                 alt={t('brandTitle')}
                 width={480}
                 height={480}
+                className="store-hero-visual-img"
               />
             </div>
           </div>

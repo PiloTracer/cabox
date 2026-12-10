@@ -1,5 +1,5 @@
 # Feature Plan: Standalone Image Search & Embed
-**File:** `.ai/plans/20260322_image_search_and_embed.md`  
+**File:** `.work/plans/20260322_image_search_and_embed.md`  
 **Author:** AI Dev Session  
 **Date:** 2026-03-22  
 **Status:** ✅ Implemented

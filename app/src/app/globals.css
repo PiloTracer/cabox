@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ── Cabox Brand Design Tokens ─────────────────────────────── */
 :root {
   --color-primary:       #8B5E3C;
@@ -458,33 +470,64 @@ a:hover { color: var(--color-primary-dark); }
   position: relative; overflow: hidden;
 }
 .store-hero::before {
-  content: ''; position: absolute; inset: 0;
+  content: ''; position: absolute; inset: 0; z-index: 0;
   background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
+.store-hero-container { position: relative; }
 .store-hero-inner {
-  position: relative; z-index: 1;
-  display: flex; align-items: flex-end; gap: 2rem;
-  padding-block: 3rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 1fr);
+  align-items: end;
+  gap: clamp(1.25rem, 4vw, 2.75rem);
+  padding-block: 3rem 2.5rem;
 }
-.store-hero-content { flex: 1; max-width: 540px; padding-bottom: 3rem; }
-.store-hero-image {
-  flex: 0 0 auto;
-  display: flex; align-items: flex-end; justify-content: center;
+.store-hero-content {
+  max-width: 34rem;
+  padding-bottom: 0.25rem;
 }
-.store-hero-image img {
-  max-height: 380px; width: auto;
-  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.25));
+.store-hero-visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: min(380px, 44vw);
+}
+/* Larger logo in-column only; overlay blend reads clearer on the gradient than multiply for this JPEG */
+.store-hero-visual-img {
+  display: block;
+  width: min(100%, 540px);
+  height: auto;
+  max-height: min(480px, 54vw);
   object-fit: contain;
+  object-position: bottom center;
+  mix-blend-mode: overlay;
+  filter: contrast(1.06) saturate(1.06);
 }
 @media (max-width: 900px) {
   .store-hero { min-height: auto; }
-  .store-hero-inner { flex-direction: column; text-align: center; align-items: center; padding-block: 2rem 0; }
-  .store-hero-content { max-width: 100%; padding-bottom: 1.5rem; }
+  .store-hero-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding-block: 2rem 1.75rem;
+    gap: 1.25rem;
+  }
+  .store-hero-visual {
+    order: -1;
+    min-height: auto;
+    width: 100%;
+    max-width: min(360px, 88vw);
+  }
+  .store-hero-visual-img {
+    width: 100%;
+    max-height: min(280px, 52vw);
+  }
+  .store-hero-content { max-width: 100%; }
   .store-hero-actions { justify-content: center; }
-  .store-hero-image img { max-height: 280px; }
 }
 @media (max-width: 480px) {
-  .store-hero-image img { max-height: 200px; }
+  .store-hero-visual-img {
+    max-height: min(220px, 54vw);
+  }
 }
 .store-hero-title { color: white; font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1rem; }
 .store-hero-sub { color: rgba(255,255,255,0.9); font-size: 1.125rem; margin-bottom: 2rem; }

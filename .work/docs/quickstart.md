@@ -48,7 +48,7 @@ nano .env.dev
 ./bin/start.sh prd       # production
 
 # Multiple stores on the same machine:
-./spawn_store.sh cabox    3000 80   5432 6379
+./spawn_store.sh cabox    3000 80   5432 10379
 ./spawn_store.sh boutique 3100 8080 5433 6380
 ```
 
